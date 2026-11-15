@@ -14,7 +14,7 @@ services={
 D['en']['sollead']='Four flagship platforms, built around your enterprise. Explore AI-assisted knowledge, processes, contracts and financial control—alongside our specialised automation solutions.'
 D['tr']['sollead']='Kurumsal ihtiyaçlarınız için dört odaklı platform. Bilgi, süreç, sözleşme ve finansal kontrolü destekleyen AI çözümlerimizi ve uzmanlaşmış otomasyonlarımızı keşfedin.'
 keys=['index','solutions','about','contact','faq']
-def url(k,l):return f'{k}{"-tr" if l=="tr" else ""}.html'
+def url(k,l):return 'index-en.html' if k=='index' and l=='en' else f'{k}{"-tr" if l=="tr" else ""}.html'
 def word():return '<span class="wordmark"><strong>ASTECH</strong><span>GLOBAL</span></span>'
 def cards(l,n=8):
  d=D[l];return '<div class="service-cards">'+''.join(f'<article id="solution-{i+1}"><span class="service-number">0{i+1} / {cat}</span><h3>{name}</h3><p>{desc}</p><a class="underlink" href="{url("contact",l)}?solution={i+1}">{d["discuss"]} ↗</a></article>' for i,(name,cat,desc) in enumerate(services[l][:n]))+'</div>'
@@ -49,4 +49,5 @@ for l,d in D.items():
   doc=f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — ASTECH GLOBAL</title><meta name="description" content="{html.escape(d['lead'] if k=='index' else lead)}"><meta name="theme-color" content="#0f1720"><link rel="icon" type="image/svg+xml" sizes="any" href="favicon-ag.svg?v=20261109"><link rel="alternate" hreflang="en" href="{url(k,"en")}"><link rel="alternate" hreflang="tr" href="{url(k,"tr")}"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="corporate.css"></head><body id="top" class="'+('home-page' if k=='index' else 'inner-page')+f'">{intro}<a class="skip" href="#main">'+('İçeriğe geç' if l=='tr' else 'Skip to content')+f'</a>{header}<main id="main">{content}</main>{footer}{wa}<script src="corporate.js"></script></body></html>'
   if l=='tr':doc=doc.replace('aria-label="Chat with Astech Global on WhatsApp"','aria-label="WhatsApp üzerinden Astech Global ile iletişim"')
   (out/url(k,l)).write_text(doc)
-print('Built 10 bilingual pages')
+(out/'index.html').write_text((out/'index-tr.html').read_text())
+print('Built bilingual pages; Turkish default at root')
