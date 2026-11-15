@@ -13,7 +13,7 @@ const solutionsNav=document.querySelector('.solutions-nav');
 const solutionsToggle=document.querySelector('.solutions-toggle');
 if(solutionsNav&&solutionsToggle){
  const setSolutions=open=>{solutionsNav.classList.toggle('is-expanded',open);solutionsToggle.setAttribute('aria-expanded',String(open))};
- solutionsToggle.addEventListener('click',()=>setSolutions(!solutionsNav.classList.contains('is-expanded')));
+ solutionsToggle.addEventListener('click',e=>{const pointerHover=e.detail>0&&matchMedia('(hover:hover) and (min-width:901px)').matches;setSolutions(pointerHover||!solutionsNav.classList.contains('is-expanded'))});
  solutionsNav.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:901px)').matches)setSolutions(true)});
  solutionsNav.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover) and (min-width:901px)').matches)setSolutions(false)});
  solutionsNav.addEventListener('focusout',e=>{if(!solutionsNav.contains(e.relatedTarget))setSolutions(false)});

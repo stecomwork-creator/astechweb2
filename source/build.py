@@ -26,7 +26,7 @@ for l,d in D.items():
  for k in keys:
   title=d['nav'][keys.index(k)]
   nav=''.join(f'<a href="{url(p,l)}"'+(' aria-current="page"' if p==k else '')+f'>{d["nav"][i]}</a>' for i,p in enumerate(keys))
-  header_nav=nav.replace(f'<a href="{url("solutions",l)}"'+(' aria-current="page"' if k=='solutions' else '')+f'>{d["nav"][1]}</a>', '<div class="solutions-nav">'+f'<a href="{url("solutions",l)}">{d["nav"][1]}</a>'+solution_menu(l,url)+'</div>')
+  header_nav=nav.replace(f'<a href="{url("solutions",l)}"'+(' aria-current="page"' if k=='solutions' else '')+f'>{d["nav"][1]}</a>', '<div class="solutions-nav">'+solution_menu(l,url)+'</div>')
   langs=''.join(f'<a href="{url(k,t)}" lang="{t}" hreflang="{t}"'+(' aria-current="true"' if t==l else '')+f'>{t.upper()}</a>' for t in ['tr','en'])
   header=f'<header><a class="brand" href="{url("index",l)}" aria-label="ASTECH GLOBAL"><span class="brand-symbol"><img src="logo-ag.svg" alt="" width="48" height="35"></span>{word()}</a><nav class="main-nav" id="main-nav" aria-label="{title}">{header_nav}</nav><div class="header-actions"><div class="language-switch" aria-label="Language / Dil">{langs}</div><a class="button small dark demo-link" href="{url("contact",l)}?intent=demo">{d["demo"]} ↗</a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="'+('Menüyü aç' if l=='tr' else 'Open menu')+'">☰</button></div></header>'
   if k=='index':

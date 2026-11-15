@@ -70,10 +70,10 @@ def product_sections(l,url):
  return result
 
 def solution_menu(l,url):
- label='Çözümleri aç' if l=='tr' else 'Open solutions'
+ label='Çözümler' if l=='tr' else 'Solutions'
  head='Öne çıkan ürünler' if l=='tr' else 'Featured products'
  other='Diğer çözümler' if l=='tr' else 'More solutions'
  extra=['AI Ürün Aktarıcı','AI Müşteri Destek Asistanı','WhatsApp AI Otomasyonu'] if l=='tr' else ['AI Product Importer','AI Customer Support Agent','WhatsApp AI Automation']
  links=''.join(f'<a href="{url("solutions",l)}#{p["id"]}"><strong>{p["name"]}</strong><span>{p[l]["tag"]}</span></a>' for p in PRODUCTS)
  links2=''.join(f'<a href="{url("solutions",l)}#solution-{i+1}">{s} ↗</a>' for i,s in enumerate(extra))
- return f'<button class="solutions-toggle" aria-expanded="false" aria-controls="solutions-menu" aria-label="{label}">⌄</button><div class="solutions-menu" id="solutions-menu"><div><small>{head}</small>{links}</div><div><small>{other}</small>{links2}<a class="all-solutions" href="{url("solutions",l)}">'+('Tüm çözümler' if l=='tr' else 'All solutions')+' →</a></div></div>'
+ return f'<button class="solutions-toggle" aria-expanded="false" aria-controls="solutions-menu" aria-label="{label}">{label}</button><div class="solutions-menu" id="solutions-menu"><div><small>{head}</small>{links}</div><div><small>{other}</small>{links2}<a class="all-solutions" href="{url("solutions",l)}">'+('Tüm çözümler' if l=='tr' else 'All solutions')+' →</a></div></div>'
